@@ -1,0 +1,25 @@
+import type { Metadata } from 'next';
+import { Inter } from 'next/font/google';
+import './globals.css';
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
+
+export const metadata: Metadata = {
+  title: 'HireOS — Admin Portal',
+  description: 'Platform administration dashboard. Manage companies, users, jobs, and AI monitoring.',
+  robots: { index: false }, // Admin should not be indexed
+};
+
+export default function AdminRootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className="dark">
+      <head>
+        <link href="https://fonts.googleapis.com/css2?family=Berkeley+Mono&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+      </head>
+      <body className={`${inter.variable} font-sans bg-background text-on-surface antialiased`}>
+        {children}
+      </body>
+    </html>
+  );
+}

@@ -1,0 +1,15 @@
+{
+  "name": "@hireos/config",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./tailwind/shared.ts",
+  "exports": {
+    "./tailwind/shared": "./tailwind/shared.ts",
+    "./tailwind/base": "./tailwind/base.ts"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3",
+    "@types/node": "^22.10.7"
+  }
+}

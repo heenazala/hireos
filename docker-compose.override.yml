@@ -1,0 +1,50 @@
+# ════════════════════════════════════════════════════
+# docker-compose.override.yml — LOCAL DEVELOPMENT
+# Automatically merged with docker-compose.yml by Docker.
+#
+# Changes vs production compose:
+#   - Python API: source-mounted with --reload (hot reload)
+#   - Next.js:   NOT containerised in dev (run with `npm run dev`)
+#   - DB & Redis: exposed on localhost for direct access
+#   - PgAdmin:   enabled
+# ════════════════════════════════════════════════════
+
+version: '3.9'
+
+services:
+
+  # ── Python backend: hot-reload in dev ──
+  backend-api:
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload --reload-dir /app
+    volumes:
+      - ./apps/backend-api:/app        # mount source for hot-reload
+      - /app/.venv                     # preserve venv across rebuilds
+    environment:
+      ENVIRONMENT: development
+      DB_ECHO: "true"                  # log SQL queries in dev
+    ports:
+      - "8000:8000"
+
+  # ── Postgres: accessible on localhost:5432 in dev ──
+  db:
+    ports:
+      - "5432:5432"
+
+  # ── Redis: accessible on localhost:6379 in dev ──
+  redis:
+    command: redis-server --loglevel verbose  # verbose logs in dev
+    ports:
+      - "6379:6379"
+
+  # ── PgAdmin: visual DB browser ──
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: hireos-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL:    admin@hireos.local
+      PGADMIN_DEFAULT_PASSWORD: devpassword
+    ports:
+      - "5050:80"
+    networks:
+      - hireos
+    profiles: []  # always enabled in dev (override profile restriction)

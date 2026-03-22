@@ -1,0 +1,58 @@
+# ══════════════════════════════════════════
+# HireOS Backend API — Python Dependencies
+# ══════════════════════════════════════════
+
+# ── Web framework ──
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+
+# ── Database ──
+sqlalchemy[asyncio]==2.0.36
+asyncpg==0.30.0           # Async PostgreSQL driver
+alembic==1.14.0           # DB migrations
+psycopg2-binary==2.9.10   # Sync driver for alembic
+
+# ── Settings & validation ──
+pydantic==2.10.4
+pydantic-settings==2.7.0
+pydantic[email]==2.10.4
+
+# ── Auth ──
+bcrypt==4.2.1
+PyJWT==2.10.1
+
+# ── AI / LLM ──
+anthropic==0.40.0
+openai==1.57.4            # For embeddings
+
+# ── Redis (caching / sessions) ──
+redis[hiredis]==5.2.1
+
+# ── File handling ──
+python-multipart==0.0.20  # Form / file uploads
+pypdf==5.1.0              # PDF text extraction
+python-docx==1.1.2        # DOCX text extraction
+boto3==1.35.86            # S3 file upload
+
+# ── Email ──
+aiosmtplib==3.0.2
+Jinja2==3.1.5             # Email templates
+
+# ── HTTP client ──
+httpx==0.28.1
+
+# ── Logging ──
+structlog==24.4.0
+
+# ── Utils ──
+python-slugify==8.0.4
+
+# ── Dev / test ──
+pytest==8.3.4
+pytest-asyncio==0.24.0
+pytest-cov==6.0.0
+httpx==0.28.1             # For TestClient
+factory-boy==3.3.1        # Test factories
+fakeredis==2.26.2         # In-memory Redis for tests
+ruff==0.8.4               # Linter
+mypy==1.13.0              # Type checker
